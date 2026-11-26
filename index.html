@@ -1761,7 +1761,7 @@
             atualizarTickerQualidade(hist);
         }
 
-        // --- GRÁFICO DE LINHA SUAVE NEON PARA QUALIDADE OPERACIONAL ---
+        // --- GRÁFICO DE LINHA SUAVE NEON SEM LINHAS DE GRADE ---
         function renderizarBarrasQualidade(hist) {
             const container = document.getElementById('qualidadeGraficoBarrasContainer');
             if (!container) return;
@@ -1815,18 +1815,10 @@
             const pathLinha = gerarCurvaSuave(pts);
             const pathArea = `${pathLinha} L ${pts[n - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
 
-            let gridSvg = '';
-            for (let g = 1; g <= 3; g++) {
-                const gy = padT + (plotH * g) / 4;
-                gridSvg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="#0f172a" stroke-width="0.8" />`;
-            }
-
             let pontosSvg = '';
             let labelsX = '';
 
             pts.forEach((pt) => {
-                gridSvg += `<line x1="${pt.x.toFixed(1)}" y1="${padT}" x2="${pt.x.toFixed(1)}" y2="${padT + plotH}" stroke="#0f172a" stroke-width="0.7" />`;
-
                 if (pt.isLast) {
                     pontosSvg += `
                         <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="6.5" fill="#22d3ee" fill-opacity="0.25" />
@@ -1866,7 +1858,6 @@
                             </feMerge>
                         </filter>
                     </defs>
-                    ${gridSvg}
                     <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#1e293b" stroke-width="1.2" />
                     <path d="${pathArea}" fill="url(#gradAreaQualidade)" />
                     <path d="${pathLinha}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlowQualidade)" />
