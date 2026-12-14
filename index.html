@@ -322,6 +322,37 @@
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
+    <!-- TELA DE BLOQUEIO POR SENHA -->
+    <div id="telaBloqueioAcesso" class="fixed inset-0 z-[99999] bg-[#02050e] flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-[#070d1f] border border-blue-500/50 rounded-2xl p-6 shadow-[0_0_40px_rgba(37,99,235,0.25)] text-center">
+            <div class="inline-block px-3 py-1 bg-blue-600 rounded-md text-white font-black text-[10px] tracking-widest uppercase mb-3">
+                ACESSO RESTRITO
+            </div>
+            <h2 class="text-lg font-black text-white tracking-wide">WMS Control Tower</h2>
+            <p class="text-xs text-slate-400 font-semibold mt-0.5 mb-5">CD Alhandra PB • Whirlpool • Trino</p>
+
+            <form onsubmit="validarSenhaAcesso(event)" class="space-y-3 text-left">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Senha de Acesso</label>
+                    <input id="inputSenhaAcesso" type="password" placeholder="Digite a senha..." required autofocus
+                        class="w-full bg-[#020611] border border-slate-700 focus:border-cyan-400 rounded-lg px-3 py-2 text-sm text-white font-num outline-none transition">
+                </div>
+
+                <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                    <input id="chkLembrarTV" type="checkbox" checked class="accent-blue-600 w-3.5 h-3.5 cursor-pointer">
+                    <span>Manter acesso salvo nesta TV/navegador</span>
+                </label>
+
+                <p id="msgErroSenha" class="text-xs text-rose-400 font-bold hidden">Senha incorreta. Tente novamente.</p>
+
+                <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black text-xs uppercase tracking-wider py-2.5 rounded-lg shadow-lg transition cursor-pointer mt-2">
+                    Entrar no Painel
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- CABEÇALHO COM TICKER SUPERIOR DE FAMÍLIAS -->
     <header class="bg-[#050a17] border-b border-slate-800 text-white px-3 py-0.5 flex items-center justify-between shrink-0 h-[30px] gap-3">
         <div class="flex items-center gap-2 shrink-0">
@@ -1192,7 +1223,7 @@
         </div>
 
     </main>
-    <!-- SCRIPTS DE CALIBRAÇÃO E SINCRONIZAÇÃO -->
+    <!-- SCRIPTS DE CALIBRAÇÃO, AUTENTICAÇÃO E SINCRONIZAÇÃO -->
     <script>
         const GOOGLE_SCRIPT_EXPEDICAO_URL = "https://script.google.com/a/macros/whirlpool.com/s/AKfycbzENwdne1UBhEi54kwL-hq2WuAGvtwMiRFZ6Vc2LoF74MCl1aj_m64jgVvWDylB8g9O/exec";
         const GOOGLE_SCRIPT_RECEBIMENTO_URL = "https://script.google.com/a/macros/whirlpool.com/s/AKfycbzZdL-oNkwRjLX-LiX4ZywB_TpSXyYkbI2hnpQf4mN0vpiMq75HzSI9NPwIR8jutPfHOQ/exec";
@@ -2891,7 +2922,25 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        // --- CONTROLE DE SENHA E INICIALIZAÇÃO DO PAINEL ---
+        const SENHA_TEXTO_DIRETO = "ZV2032";
+        let painelJaIniciado = false;
+
+        async function gerarHashSHA256(texto) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(texto);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function liberarPainelControlTower() {
+            const tela = document.getElementById('telaBloqueioAcesso');
+            if (tela) tela.style.display = 'none';
+
+            if (painelJaIniciado) return;
+            painelJaIniciado = true;
+
             carregarConfiguracaoSalva();
             carregarConfiguracaoTV03();
             carregarConfiguracaoTV04();
@@ -2932,6 +2981,40 @@
                 sincronizarQualidade();
                 sincronizarSesmt();
             }, 15000);
+        }
+
+        async function validarSenhaAcesso(event) {
+            event.preventDefault();
+            const input = document.getElementById('inputSenhaAcesso');
+            const msgErro = document.getElementById('msgErroSenha');
+            const lembrar = document.getElementById('chkLembrarTV').checked;
+            const digitada = input.value.trim();
+
+            const hashDigitado = await gerarHashSHA256(digitada);
+            const hashEsperado = await gerarHashSHA256(SENHA_TEXTO_DIRETO);
+
+            if (hashDigitado === hashEsperado) {
+                msgErro.classList.add('hidden');
+                if (lembrar) {
+                    localStorage.setItem('wms_tower_auth_zv2032', hashEsperado);
+                } else {
+                    sessionStorage.setItem('wms_tower_auth_zv2032', hashEsperado);
+                }
+                liberarPainelControlTower();
+            } else {
+                msgErro.classList.remove('hidden');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const hashEsperado = await gerarHashSHA256(SENHA_TEXTO_DIRETO);
+            const tokenSalvo = localStorage.getItem('wms_tower_auth_zv2032') || sessionStorage.getItem('wms_tower_auth_zv2032');
+
+            if (tokenSalvo === hashEsperado) {
+                liberarPainelControlTower();
+            }
         });
     </script>
 </body>
