@@ -581,7 +581,7 @@
                             Ocupação por Rua
                         </span>
                         <span id="pcoSubtotaisInfo" class="text-[8px] text-slate-300 font-num">
-                            Mono: 143 | MB: 15
+                            Mono: 65 | MB: 12
                         </span>
                     </div>
                     <div id="pcoRuasGraficoContainer" class="flex-1 flex flex-col justify-around px-2 py-1 bg-[#02050e] rounded border border-slate-800/80 overflow-hidden">
@@ -708,7 +708,7 @@
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                    <span id="tv03MesRef" class="text-[8px] text-slate-300 font-bold font-num bg-slate-900 border border-slate-800 px-1.5 py-[1px] rounded">NOVEMBRO/2026</span>
+                    <span id="tv03MesRef" class="text-[8px] text-slate-300 font-bold font-num bg-slate-900 border border-slate-800 px-1.5 py-[1px] rounded">DEZEMBRO/2026</span>
                     <span id="tv03StatusTop" class="text-[7.5px] text-slate-400 font-mono font-bold">ONLINE</span>
                 </div>
             </div>
@@ -855,20 +855,19 @@
                 </div>
             </div>
         </div>
-        <!-- ==================== TV 04: CARROSSEL ROTATIVO ENTRE 3 TELAS (15 SEGUNDOS) ==================== -->
+        <!-- ==================== TV 04: CARROSSEL ROTATIVO ENTRE 2 TELAS (QUALIDADE E SESMT - 15s) ==================== -->
         <div id="tv04CardRoot" class="tv-card flex flex-col overflow-hidden bg-[#02050e] border border-purple-500/40 shadow-2xl">
             
-            <!-- BARRA SUPERIOR INTEGRADA DE CONTROLE DE SLIDES DA TV 04 (SEM SOBREPOSIÇÃO) -->
+            <!-- BARRA SUPERIOR INTEGRADA DE CONTROLE DE SLIDES DA TV 04 -->
             <div class="flex items-center justify-between shrink-0 border-b border-slate-800/80 pb-[2px] px-1.5 pt-[1px] bg-[#040816]">
                 <span class="text-[8px] font-black text-purple-400 uppercase tracking-wider flex items-center gap-1.5 leading-none">
-                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span> TV 04: GESTÃO INTEGRADA & CAMPANHAS
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></span> TV 04: QUALIDADE OPERACIONAL & SESMT
                 </span>
                 <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-[1px] rounded-full">
-                    <span id="lblTv04SlideAtual" class="text-[7.5px] text-purple-300 font-black font-num uppercase tracking-wider">TELA 1/3: QUALIDADE</span>
+                    <span id="lblTv04SlideAtual" class="text-[7.5px] text-purple-300 font-black font-num uppercase tracking-wider">TELA 1/2: QUALIDADE</span>
                     <div class="flex items-center gap-1">
                         <span id="dotSlide1" class="w-2 h-2 rounded-full bg-purple-500 transition-all"></span>
                         <span id="dotSlide2" class="w-1.5 h-1.5 rounded-full bg-slate-700 transition-all"></span>
-                        <span id="dotSlide3" class="w-1.5 h-1.5 rounded-full bg-slate-700 transition-all"></span>
                     </div>
                     <button onclick="togglePainelCalibracaoTV04()" class="bg-purple-600/40 hover:bg-purple-600/60 border border-purple-400 text-purple-200 text-[7px] font-black px-1.5 py-[0.5px] rounded-full cursor-pointer transition flex items-center gap-1 ml-0.5">
                         <span>⚙️</span> Bordas TV 04
@@ -1003,7 +1002,7 @@
             </div>
 
             <!-- SLIDE 2: SESMT 2026 COM FITA AUTOMÁTICA DE DIAS SEM ACIDENTES -->
-            <div id="slideTv04Sesmt" class="flex flex-col flex-1 min-h-0 w-full px-1.5 pb-1.5 pt-1 gap-1.5 transition-opacity duration-700 hidden">
+            <div id="slideTv04Sesmt" class="flex flex-col flex-1 min-h-0 w-full px-1.5 pb-1.5 pt-1 gap-1.5 transition-opacity duration-700 hidden overflow-hidden">
                 <div class="flex items-center justify-between shrink-0 px-2 py-1 bg-[#060b1e] rounded-lg border border-cyan-500/30 gap-3 overflow-hidden">
                     <div class="flex flex-col leading-tight shrink-0">
                         <h3 class="text-white text-[12px] font-black tracking-wide flex items-center gap-2">
@@ -1080,9 +1079,10 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-12 gap-1.5 h-[42%] min-h-0">
-                    <div class="col-span-8 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <div class="flex items-center justify-between px-1.5">
+                <!-- Linha Central SESMT (Altura controlada sem sobreposição) -->
+                <div class="grid grid-cols-12 gap-1.5 flex-[1.15] min-h-0 overflow-hidden">
+                    <div class="col-span-8 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800 overflow-hidden min-h-0">
+                        <div class="flex items-center justify-between px-1.5 shrink-0 mb-0.5">
                             <span class="text-white text-[9px] font-black uppercase tracking-wider">
                                 Evolução Mensal das Ocorrências
                             </span>
@@ -1094,15 +1094,15 @@
                                 <span class="flex items-center gap-1 text-rose-300"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Quase Acidentes</span>
                             </div>
                         </div>
-                        <div id="sesmtGraficoEvolucaoContainer" class="flex-1 w-full bg-[#02050e] rounded-lg border border-slate-800/80 p-1 flex items-center justify-center overflow-hidden">
+                        <div id="sesmtGraficoEvolucaoContainer" class="flex-1 w-full min-h-0 bg-[#02050e] rounded-lg border border-slate-800/80 p-1 flex items-center justify-center overflow-hidden">
                         </div>
                     </div>
 
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[9px] font-black uppercase px-1">
+                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800 overflow-hidden min-h-0">
+                        <span class="text-white text-[9px] font-black uppercase px-1 shrink-0">
                             Distribuição por Categoria
                         </span>
-                        <div class="flex items-center justify-around flex-1 px-1">
+                        <div class="flex items-center justify-around flex-1 px-1 min-h-0">
                             <div class="relative w-18 h-18 shrink-0 flex items-center justify-center">
                                 <svg class="w-full h-full -rotate-90" viewBox="0 0 44 44">
                                     <circle cx="22" cy="22" r="16" stroke="#0f172a" stroke-width="4.5" fill="none" />
@@ -1133,12 +1133,13 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-12 gap-1.5 flex-1 min-h-0">
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[8.5px] font-black uppercase px-0.5">
+                <!-- Linha Inferior SESMT (Alinhada e sem sobreposição) -->
+                <div class="grid grid-cols-12 gap-1.5 flex-1 min-h-0 overflow-hidden">
+                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800 overflow-hidden min-h-0">
+                        <span class="text-white text-[8.5px] font-black uppercase px-0.5 shrink-0">
                             Gestão dos Planos de Ação
                         </span>
-                        <div class="flex items-center justify-around flex-1">
+                        <div class="flex items-center justify-around flex-1 min-h-0">
                             <div class="relative w-15 h-15 shrink-0 flex items-center justify-center">
                                 <svg class="w-full h-full -rotate-90" viewBox="0 0 38 38">
                                     <circle cx="19" cy="19" r="14" stroke="#0f172a" stroke-width="3.5" fill="none" />
@@ -1158,19 +1159,19 @@
                         </div>
                     </div>
 
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[8.5px] font-black uppercase px-0.5">
+                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800 overflow-hidden min-h-0">
+                        <span class="text-white text-[8.5px] font-black uppercase px-0.5 shrink-0">
                             Plano de ação
                         </span>
-                        <div id="sesmtGraficoPlanosContainer" class="flex-1 w-full bg-[#02050e] rounded-lg border border-slate-800/80 p-0.5 flex items-center justify-center overflow-hidden">
+                        <div id="sesmtGraficoPlanosContainer" class="flex-1 w-full min-h-0 bg-[#02050e] rounded-lg border border-slate-800/80 p-0.5 flex items-center justify-center overflow-hidden">
                         </div>
                     </div>
 
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[8.5px] font-black uppercase px-0.5">
+                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800 overflow-hidden min-h-0">
+                        <span class="text-white text-[8.5px] font-black uppercase px-0.5 shrink-0">
                             Principais Insights
                         </span>
-                        <div class="flex flex-col justify-around flex-1 gap-1 text-[7px] leading-tight font-bold">
+                        <div class="flex flex-col justify-around flex-1 gap-1 text-[7px] leading-tight font-bold min-h-0">
                             <div class="flex items-center gap-1.5 bg-[#0a1226] p-1 rounded border border-emerald-500/30">
                                 <span class="text-emerald-400 font-black text-[9.5px]">✓</span>
                                 <span class="text-slate-100">Sem acidentes com ou sem afastamento no período.</span>
@@ -1182,215 +1183,6 @@
                             <div class="flex items-center gap-1.5 bg-[#0a1226] p-1 rounded border border-cyan-500/30">
                                 <span class="text-cyan-400 font-black text-[9.5px]">ℹ️</span>
                                 <span class="text-slate-100">Acompanhar plano em andamento e manter foco na prevenção.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SLIDE 3: BLACK FRIDAY 2026 (SEM LINHAS DE GRADE E COM CRONÔMETRO ATÉ 05/12) -->
-            <div id="slideTv04BlackFriday" class="flex flex-col flex-1 min-h-0 w-full px-1.5 pb-1.5 pt-1 gap-1.5 transition-opacity duration-700 hidden">
-                <div class="flex items-center justify-between shrink-0 px-2 py-1 bg-[#050915] rounded-lg border border-cyan-500/30 gap-2">
-                    <div class="flex items-center gap-2 shrink-0">
-                        <div class="w-8 h-8 rounded-lg bg-cyan-600/20 border border-cyan-400 flex items-center justify-center text-lg shadow-sm">
-                            🛒
-                        </div>
-                        <div class="flex flex-col leading-tight">
-                            <span class="text-white text-[12px] font-black tracking-wide">Black Friday 2026</span>
-                            <span class="text-slate-300 text-[7.5px] font-bold">Meta de Expedição | Campanha de 23/11 a 05/12/2026</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-gradient-to-r from-slate-900 to-black border border-amber-500/70 px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1 shrink-0">
-                        <span class="text-[9px] font-black text-amber-400 tracking-wider">BLACK FRIDAY</span>
-                    </div>
-
-                    <!-- CRONÔMETRO REGRESSIVO EM TEMPO REAL ATÉ 05/12 -->
-                    <div class="flex items-center gap-1.5 bg-gradient-to-r from-purple-950/80 to-pink-950/80 border border-pink-500/60 px-3 py-1 rounded-lg shadow-md shrink-0">
-                        <span class="text-sm animate-pulse">⏱️</span>
-                        <div class="flex flex-col leading-none">
-                            <span class="text-[6.5px] text-pink-300 font-black uppercase tracking-wider">Encerramento da Campanha</span>
-                            <span id="bfContadorRegressivo" class="text-[10.5px] font-black text-white font-num mt-0.5">--d --h --m --s</span>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 text-[7px] text-emerald-400 font-num font-bold shrink-0">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>CAMPANHA ATIVA</span>
-                    </div>
-                </div>
-
-                <!-- 4 Cards Superiores da Black Friday -->
-                <div class="grid grid-cols-4 gap-2 shrink-0">
-                    <div class="nd-card-glow-blue rounded-xl p-2 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-blue-600/30 border border-cyan-400 flex items-center justify-center text-lg shrink-0">
-                            🎯
-                        </div>
-                        <div class="flex flex-col leading-tight">
-                            <span class="text-[7.5px] text-slate-300 font-bold uppercase">Meta</span>
-                            <span id="bfKpiMeta" class="text-xl font-black text-white font-num">32.436</span>
-                            <span class="text-[6.5px] text-cyan-300 font-bold">peças</span>
-                        </div>
-                    </div>
-
-                    <div class="nd-card-glow-green rounded-xl p-2 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-600/30 border border-emerald-400 flex items-center justify-center text-lg shrink-0">
-                            📦
-                        </div>
-                        <div class="flex flex-col leading-tight">
-                            <span class="text-[7.5px] text-slate-300 font-bold uppercase">Expedido (Atual)</span>
-                            <span id="bfKpiExpedido" class="text-xl font-black text-emerald-300 font-num">4.705</span>
-                            <span class="text-[6.5px] text-emerald-400 font-bold">peças da TV 03</span>
-                        </div>
-                    </div>
-
-                    <div class="nd-card-glow-purple rounded-xl p-2 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-purple-600/30 border border-purple-400 flex items-center justify-center text-lg shrink-0">
-                            📊
-                        </div>
-                        <div class="flex flex-col leading-tight">
-                            <span class="text-[7.5px] text-slate-300 font-bold uppercase">Percentual Atingido</span>
-                            <span id="bfKpiPercentual" class="text-xl font-black text-purple-300 font-num">14,5%</span>
-                            <span class="text-[6.5px] text-purple-400 font-bold">da meta concluída</span>
-                        </div>
-                    </div>
-
-                    <div class="nd-card-glow-amber rounded-xl p-2 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-amber-600/30 border border-amber-400 flex items-center justify-center text-lg shrink-0">
-                            ⏳
-                        </div>
-                        <div class="flex flex-col leading-tight">
-                            <span class="text-[7.5px] text-slate-300 font-bold uppercase">Faltam Expedir</span>
-                            <span id="bfKpiRestante" class="text-xl font-black text-amber-300 font-num">27.731</span>
-                            <span class="text-[6.5px] text-amber-400 font-bold">peças</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Linha Central: Evolução com Curva Ascendente (SEM LINHAS DE GRADE) + Resumo com Velocímetro -->
-                <div class="grid grid-cols-12 gap-1.5 h-[42%] min-h-0">
-                    <div class="col-span-8 flex flex-col justify-between bg-[#050916] p-2 rounded-xl border border-slate-800">
-                        <div class="flex items-center justify-between px-1">
-                            <span class="text-white text-[9.5px] font-black uppercase tracking-wider flex items-center gap-1.5">
-                                <span>📈</span> Evolução da Campanha (Curva Ascendente)
-                            </span>
-                            <div class="flex items-center gap-3 text-[7px] font-bold">
-                                <span class="flex items-center gap-1 text-cyan-300"><span class="w-2.5 h-0.5 bg-cyan-400"></span> Ritmo Expedido</span>
-                                <span class="flex items-center gap-1 text-amber-300"><span class="w-3 h-0.5 bg-amber-400 border-dashed"></span> Meta (32.436)</span>
-                            </div>
-                        </div>
-                        <div id="bfGraficoEvolucaoContainer" class="flex-1 w-full bg-[#02050e] rounded-lg border border-slate-800/80 p-1 flex items-center justify-center overflow-hidden">
-                        </div>
-                    </div>
-
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-2 rounded-xl border border-slate-800">
-                        <span class="text-white text-[9px] font-black uppercase px-1 flex items-center gap-1.5">
-                            <span>🏆</span> Resumo da Campanha
-                        </span>
-                        
-                        <div class="flex flex-col items-center justify-center flex-1 relative">
-                            <div class="relative w-44 h-24 overflow-hidden flex items-end justify-center">
-                                <svg viewBox="0 0 100 50" class="w-full h-full">
-                                    <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round" />
-                                    <path id="bfGaugeArc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="url(#gradBfGauge)" stroke-width="8" stroke-linecap="round"
-                                          stroke-dasharray="125.6" stroke-dashoffset="107" style="transition: stroke-dashoffset 1s ease;" />
-                                    <defs>
-                                        <linearGradient id="gradBfGauge" x1="0%" y1="0%" x2="100%" y2="0%">
-                                            <stop offset="0%" stop-color="#f59e0b" />
-                                            <stop offset="50%" stop-color="#38bdf8" />
-                                            <stop offset="100%" stop-color="#10b981" />
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                                <div class="absolute bottom-1 flex flex-col items-center leading-none text-center">
-                                    <span id="bfGaugeTexto" class="text-xl font-black text-white font-num">14,5%</span>
-                                    <span class="text-[6.5px] text-slate-300 font-bold mt-0.5">da meta atingida</span>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-3 gap-2 w-full pt-1 border-t border-slate-800 mt-1 text-center font-num">
-                                <div>
-                                    <span class="text-[6px] text-slate-400 block font-bold">EXPEDIDAS</span>
-                                    <strong id="bfResumoExpedidas" class="text-[8px] text-cyan-300 font-black">4.705</strong>
-                                </div>
-                                <div class="border-x border-slate-800">
-                                    <span class="text-[6px] text-slate-400 block font-bold">META</span>
-                                    <strong class="text-[8px] text-amber-300 font-black">32.436</strong>
-                                </div>
-                                <div>
-                                    <span class="text-[6px] text-slate-400 block font-bold">RESTANTES</span>
-                                    <strong id="bfResumoRestantes" class="text-[8px] text-rose-300 font-black">27.731</strong>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Linha Inferior: Desempenho por Semana, Metas e Projeção, Insights e Ações -->
-                <div class="grid grid-cols-12 gap-1.5 flex-1 min-h-0">
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[8.5px] font-black uppercase px-0.5 flex items-center gap-1">
-                            <span>📅</span> Desempenho por Semana
-                        </span>
-                        <div class="grid grid-cols-4 gap-1 flex-1 items-center text-center font-num pt-1">
-                            <div class="bg-[#0a1226] p-1 rounded border border-cyan-500/30">
-                                <span class="text-[6px] text-slate-400 block">S1 (23-28/11)</span>
-                                <strong id="bfSemana1Pecas" class="text-[9px] text-cyan-300 font-black">4.705</strong>
-                                <span id="bfSemana1Pct" class="text-[5.5px] text-emerald-400 block font-bold">14,5% meta</span>
-                            </div>
-                            <div class="bg-[#0a1226] p-1 rounded border border-slate-800">
-                                <span class="text-[6px] text-slate-400 block">S2 (30/11-05/12)</span>
-                                <strong class="text-[9px] text-slate-400 font-black">0</strong>
-                                <span class="text-[5.5px] text-slate-500 block">0,0% meta</span>
-                            </div>
-                            <div class="bg-[#0a1226] p-1 rounded border border-slate-800">
-                                <span class="text-[6px] text-slate-400 block">S3 (Reserva)</span>
-                                <strong class="text-[9px] text-slate-400 font-black">0</strong>
-                                <span class="text-[5.5px] text-slate-500 block">0,0% meta</span>
-                            </div>
-                            <div class="bg-[#0a1226] p-1 rounded border border-slate-800">
-                                <span class="text-[6px] text-slate-400 block">S4 (Reserva)</span>
-                                <strong class="text-[9px] text-slate-400 font-black">0</strong>
-                                <span class="text-[5.5px] text-slate-500 block">0,0% meta</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[8.5px] font-black uppercase px-0.5 flex items-center gap-1">
-                            <span>🎯</span> Metas e Projeção
-                        </span>
-                        <div class="flex items-center justify-around flex-1 px-2 font-num">
-                            <div class="flex flex-col items-center">
-                                <span class="text-[6.8px] text-slate-400 font-bold">META TOTAL</span>
-                                <strong class="text-base font-black text-white">32.436</strong>
-                                <span class="text-[6px] text-cyan-300 font-bold">peças</span>
-                            </div>
-                            <div class="h-8 border-r border-slate-800"></div>
-                            <div class="flex flex-col items-center">
-                                <span class="text-[6.8px] text-slate-400 font-bold">PROJEÇÃO FINAL</span>
-                                <strong id="bfProjecaoTexto" class="text-base font-black text-amber-300">100%</strong>
-                                <span class="text-[6px] text-slate-400 font-bold">ritmo operacional</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-span-4 flex flex-col justify-between bg-[#050916] p-1.5 rounded-xl border border-slate-800">
-                        <span class="text-white text-[8.5px] font-black uppercase px-0.5 flex items-center gap-1">
-                            <span>💡</span> Insights e Ações
-                        </span>
-                        <div class="flex flex-col justify-around flex-1 gap-1 text-[7px] leading-tight font-bold">
-                            <div class="flex items-center gap-1.5 bg-[#0a1226] p-1 rounded border border-amber-500/30">
-                                <span class="text-amber-400 font-black text-[9.5px]">⚠️</span>
-                                <span class="text-slate-100">Campanha em andamento com meta prioritária de 32.436 peças.</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 bg-[#0a1226] p-1 rounded border border-cyan-500/30">
-                                <span class="text-cyan-400 font-black text-[9.5px]">ℹ️</span>
-                                <span class="text-slate-100">Monitorar janelas das docas e ritmo contínuo das transportadoras.</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 bg-[#0a1226] p-1 rounded border border-emerald-500/30">
-                                <span class="text-emerald-400 font-black text-[9.5px]">✓</span>
-                                <span class="text-slate-100">Juntos, vamos superar essa meta com máxima segurança e agilidade!</span>
                             </div>
                         </div>
                     </div>
@@ -1422,42 +1214,29 @@
             tv04Sesmt: null
         };
 
-        // --- CONTROLE DO CARROSSEL DA TV 04 (3 TELAS - 15 SEGUNDOS) ---
+        // --- CONTROLE DO CARROSSEL DA TV 04 (2 TELAS: QUALIDADE E SESMT - 15 SEGUNDOS) ---
         let tv04SlideAtual = 1;
-        const TV04_TOTAL_SLIDES = 3;
 
         function alternarSlideTV04() {
             const slideQualidade = document.getElementById('slideTv04Qualidade');
             const slideSesmt = document.getElementById('slideTv04Sesmt');
-            const slideBf = document.getElementById('slideTv04BlackFriday');
-            
             const lblSlide = document.getElementById('lblTv04SlideAtual');
             const dot1 = document.getElementById('dotSlide1');
             const dot2 = document.getElementById('dotSlide2');
-            const dot3 = document.getElementById('dotSlide3');
-
-            slideQualidade.classList.add('hidden');
-            slideSesmt.classList.add('hidden');
-            slideBf.classList.add('hidden');
-
-            dot1.className = "w-1.5 h-1.5 rounded-full bg-slate-700 transition-all";
-            dot2.className = "w-1.5 h-1.5 rounded-full bg-slate-700 transition-all";
-            dot3.className = "w-1.5 h-1.5 rounded-full bg-slate-700 transition-all";
 
             if (tv04SlideAtual === 1) {
+                slideQualidade.classList.add('hidden');
                 slideSesmt.classList.remove('hidden');
-                if (lblSlide) lblSlide.innerText = "TELA 2/3: SESMT";
+                if (lblSlide) lblSlide.innerText = "TELA 2/2: SESMT";
+                dot1.className = "w-1.5 h-1.5 rounded-full bg-slate-700 transition-all";
                 dot2.className = "w-2 h-2 rounded-full bg-cyan-400 transition-all";
                 tv04SlideAtual = 2;
-            } else if (tv04SlideAtual === 2) {
-                slideBf.classList.remove('hidden');
-                if (lblSlide) lblSlide.innerText = "TELA 3/3: BLACK FRIDAY";
-                dot3.className = "w-2 h-2 rounded-full bg-amber-400 transition-all";
-                tv04SlideAtual = 3;
             } else {
+                slideSesmt.classList.add('hidden');
                 slideQualidade.classList.remove('hidden');
-                if (lblSlide) lblSlide.innerText = "TELA 1/3: QUALIDADE";
+                if (lblSlide) lblSlide.innerText = "TELA 1/2: QUALIDADE";
                 dot1.className = "w-2 h-2 rounded-full bg-purple-500 transition-all";
+                dot2.className = "w-1.5 h-1.5 rounded-full bg-slate-700 transition-all";
                 tv04SlideAtual = 1;
             }
         }
@@ -1469,165 +1248,6 @@
                 return "100%";
             }
             return limpo;
-        }
-
-        // --- CRONÔMETRO REGRESSIVO EM TEMPO REAL ATÉ 05/12/2026 ---
-        function atualizarCronometroBlackFriday() {
-            const el = document.getElementById('bfContadorRegressivo');
-            if (!el) return;
-
-            const dataFinal = new Date(2026, 11, 5, 23, 59, 59).getTime();
-            const agora = new Date().getTime();
-            const distancia = dataFinal - agora;
-
-            if (distancia < 0) {
-                el.innerText = "CAMPANHA ENCERRADA";
-                return;
-            }
-
-            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
-            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
-
-            const dStr = String(dias).padStart(2, '0');
-            const hStr = String(horas).padStart(2, '0');
-            const mStr = String(minutos).padStart(2, '0');
-            const sStr = String(segundos).padStart(2, '0');
-
-            el.innerText = `${dStr}d ${hStr}h ${mStr}m ${sStr}s`;
-        }
-
-        // --- RENDERIZADOR BLACK FRIDAY COM CURVA ASCENDENTE SEM LINHAS DE GRADE ---
-        function renderizarBlackFriday() {
-            const META_BF = 32436;
-
-            let pecasExpedidas = 4705;
-            if (currentData.tv03ExpKpis && currentData.tv03ExpKpis.kpisMes && currentData.tv03ExpKpis.kpisMes.totalPecas) {
-                const num = parseInt(String(currentData.tv03ExpKpis.kpisMes.totalPecas).replace(/\D/g, ''), 10);
-                if (!isNaN(num) && num > 0) pecasExpedidas = num;
-            }
-
-            const restantes = Math.max(META_BF - pecasExpedidas, 0);
-            const percAtingido = ((pecasExpedidas / META_BF) * 100).toFixed(1).replace('.', ',') + '%';
-            const percNum = Math.min((pecasExpedidas / META_BF) * 100, 100);
-
-            document.getElementById('bfKpiMeta').innerText = META_BF.toLocaleString('pt-BR');
-            document.getElementById('bfKpiExpedido').innerText = pecasExpedidas.toLocaleString('pt-BR');
-            document.getElementById('bfKpiPercentual').innerText = percAtingido;
-            document.getElementById('bfKpiRestante').innerText = restantes.toLocaleString('pt-BR');
-
-            document.getElementById('bfGaugeTexto').innerText = percAtingido;
-            document.getElementById('bfResumoExpedidas').innerText = pecasExpedidas.toLocaleString('pt-BR');
-            document.getElementById('bfResumoRestantes').innerText = restantes.toLocaleString('pt-BR');
-            document.getElementById('bfSemana1Pecas').innerText = pecasExpedidas.toLocaleString('pt-BR');
-            document.getElementById('bfSemana1Pct').innerText = `${percAtingido} meta`;
-
-            const arcGauge = document.getElementById('bfGaugeArc');
-            if (arcGauge) {
-                const totalComp = 125.6;
-                const dashoffset = totalComp - ((percNum / 100) * totalComp);
-                arcGauge.style.strokeDashoffset = dashoffset;
-            }
-
-            renderizarGraficoCurvaAscendenteBf(pecasExpedidas, META_BF);
-        }
-
-        function renderizarGraficoCurvaAscendenteBf(expedido, meta) {
-            const container = document.getElementById('bfGraficoEvolucaoContainer');
-            if (!container) return;
-
-            const W = 520;
-            const H = 140;
-            const padL = 36;
-            const padR = 25;
-            const padT = 20;
-            const padB = 24;
-            const plotW = W - padL - padR;
-            const plotH = H - padT - padB;
-
-            const maxEscalaY = 35000;
-
-            const yMeta = padT + plotH - ((meta / maxEscalaY) * plotH);
-            const linhaMetaSvg = `
-                <line x1="${padL}" y1="${yMeta.toFixed(1)}" x2="${W - padR - 35}" y2="${yMeta.toFixed(1)}" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,4" />
-                <rect x="${(W - padR - 34).toFixed(1)}" y="${(yMeta - 7).toFixed(1)}" width="32" height="14" rx="3" fill="#f59e0b" />
-                <text x="${(W - padR - 18).toFixed(1)}" y="${(yMeta + 2.5).toFixed(1)}" fill="#000000" font-size="6.8" font-family="Consolas" font-weight="900" text-anchor="middle">32.436</text>
-            `;
-
-            const pontosCurva = [
-                { dia: "23/11", val: 0, status: "real" },
-                { dia: "26/11", val: Math.round(expedido * 0.45), status: "real" },
-                { dia: "Hoje", val: expedido, status: "atual" },
-                { dia: "01/12", val: Math.round(expedido + (meta - expedido) * 0.55), status: "proj" },
-                { dia: "05/12", val: meta, status: "proj" }
-            ];
-
-            const n = pontosCurva.length;
-            const stepX = plotW / (n - 1);
-
-            const ptsCoord = pontosCurva.map((p, idx) => {
-                const x = padL + (idx * stepX);
-                const y = padT + plotH - ((p.val / maxEscalaY) * plotH);
-                return { x, y, ...p };
-            });
-
-            function gerarCurvaSuave(points) {
-                if (points.length < 2) return "";
-                let d = `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
-                for (let i = 0; i < points.length - 1; i++) {
-                    const p0 = points[i === 0 ? 0 : i - 1];
-                    const p1 = points[i];
-                    const p2 = points[i + 1];
-                    const p3 = points[i + 2] ? points[i + 2] : p2;
-
-                    const cp1x = p1.x + (p2.x - p0.x) / 6;
-                    const cp1y = p1.y + (p2.y - p0.y) / 6;
-                    const cp2x = p2.x - (p3.x - p1.x) / 6;
-                    const cp2y = p2.y - (p3.y - p1.y) / 6;
-
-                    d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-                }
-                return d;
-            }
-
-            const pathLinha = gerarCurvaSuave(ptsCoord);
-            const pathArea = `${pathLinha} L ${ptsCoord[n-1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L ${ptsCoord[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
-
-            let markersSvg = '';
-            let labelsX = '';
-
-            ptsCoord.forEach((pt) => {
-                const isAtual = pt.status === "atual";
-                const corPonto = isAtual ? "#38bdf8" : (pt.status === "real" ? "#06b6d4" : "#64748b");
-                
-                markersSvg += `
-                    <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${isAtual ? '4.5' : '3'}" fill="${corPonto}" stroke="#02050e" stroke-width="1.5" />
-                    <text x="${pt.x.toFixed(1)}" y="${(pt.y - 6).toFixed(1)}" fill="${isAtual ? '#38bdf8' : '#e2e8f0'}" font-size="${isAtual ? '8' : '6.8'}" font-family="Consolas" font-weight="900" text-anchor="middle">${pt.val.toLocaleString('pt-BR')}</text>
-                `;
-
-                labelsX += `
-                    <text x="${pt.x.toFixed(1)}" y="${H - 5}" fill="${isAtual ? '#38bdf8' : '#94a3b8'}" font-size="7.5" font-family="'Segoe UI', sans-serif" font-weight="${isAtual ? '900' : 'bold'}" text-anchor="middle">${pt.dia}</text>
-                `;
-            });
-
-            container.innerHTML = `
-                <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible" style="shape-rendering: geometricPrecision;" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="gradCurvaBf" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45" />
-                            <stop offset="70%" stop-color="#0284c7" stop-opacity="0.10" />
-                            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.0" />
-                        </linearGradient>
-                    </defs>
-                    ${linhaMetaSvg}
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.2" />
-                    <path d="${pathArea}" fill="url(#gradCurvaBf)" />
-                    <path d="${pathLinha}" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                    ${markersSvg}
-                    ${labelsX}
-                </svg>
-            `;
         }
 
         // --- ATUALIZAÇÃO DA FITA DA QUALIDADE ---
@@ -1725,7 +1345,6 @@
             document.getElementById('kpiQualidadeErroGeral').innerText = erroPercGeral;
             document.getElementById('kpiQualidadeMesPecas').innerText = mesAtual.totalPecas;
 
-            // Atualiza dinamicamente o subtítulo do card Total Reoperado (sem sobrescrever o número do círculo)
             const cardTotalSub = document.getElementById('lblQualidadeTotalPeriodo');
             if (cardTotalSub && hist.length > 0) {
                 const primeiroAbrev = hist[0].mes.slice(0, 3).charAt(0).toUpperCase() + hist[0].mes.slice(1, 3);
@@ -1734,7 +1353,6 @@
                 cardTotalSub.innerText = `${primeiroAbrev}-${ultimoAbrev}/${anoAbrev}`;
             }
 
-            // Atualiza badge de variação percentual no cabeçalho do gráfico
             const badgeVar = document.getElementById('badgeVariacaoQualidade');
             if (badgeVar && hist.length >= 2) {
                 const atualVal = parseInt(String(hist[hist.length - 1].totalPecas).replace(/\D/g, ''), 10) || 0;
@@ -1882,7 +1500,6 @@
                     const qtd = parseInt(String(h.naoConforme).replace(/\D/g, ''), 10) || 0;
                     const isZero = (qtd === 0);
                     
-                    // Destaca dinamicamente sempre o ÚLTIMO mês da lista (último item da segunda coluna)
                     const isUltimoMes = ehSegundaColuna && (idx === arr.length - 1);
 
                     const statusBadge = isZero
@@ -2013,56 +1630,141 @@
             atualizarTickerSesmtAutomatico();
         }
 
+        // --- GRÁFICO DE ÁREAS SUAVES COM CURVAS SPLINE E GRADIENTE SUAVIZADO ---
         function renderizarGraficoEvolucaoSesmt(meses) {
             const container = document.getElementById('sesmtGraficoEvolucaoContainer');
             if (!container) return;
 
-            const W = 520;
-            const H = 140;
-            const padL = 20;
-            const padR = 15;
-            const padT = 20;
+            const W = 540;
+            const H = 148;
+            const padL = 22;
+            const padR = 22;
+            const padT = 24;
             const padB = 22;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
 
-            const maxEscalaY = 12;
-            const n = meses.length;
-            const stepX = plotW / n;
-            const barW = 5;
+            let maxValReal = 10;
+            meses.forEach(m => {
+                maxValReal = Math.max(maxValReal, m.atos || 0, m.cond || 0, m.quase || 0, m.cAf || 0, m.sAf || 0);
+            });
+            const maxEscalaY = Math.ceil(maxValReal * 1.18);
 
-            let barsSvg = '';
-            let labelsX = '';
+            const n = meses.length;
+            const stepX = n > 1 ? plotW / (n - 1) : plotW;
+
+            const ptsAtos = [];
+            const ptsCond = [];
 
             meses.forEach((m, idx) => {
-                const centerX = padL + (idx * stepX) + (stepX / 2);
-                
-                if (m.atos > 0) {
-                    const hAtos = (m.atos / maxEscalaY) * plotH;
-                    const yAtos = padT + plotH - hAtos;
-                    barsSvg += `<rect x="${(centerX + 0.5).toFixed(1)}" y="${yAtos.toFixed(1)}" width="${barW}" height="${hAtos.toFixed(1)}" rx="2" fill="#a855f7" />
-                                <text x="${(centerX + 3).toFixed(1)}" y="${(yAtos - 3).toFixed(1)}" fill="#ffffff" font-size="7.5" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${m.atos}</text>`;
+                const x = padL + (idx * stepX);
+                const vAtos = Number(m.atos) || 0;
+                const vCond = Number(m.cond) || 0;
+
+                const yAtos = padT + plotH - ((vAtos / maxEscalaY) * (plotH - 6));
+                const yCond = padT + plotH - ((vCond / maxEscalaY) * (plotH - 6));
+
+                ptsAtos.push({ x, y: yAtos, val: vAtos, mes: m.mes, cAf: m.cAf || 0, sAf: m.sAf || 0, quase: m.quase || 0 });
+                ptsCond.push({ x, y: yCond, val: vCond, mes: m.mes });
+            });
+
+            function gerarCurvaSuave(points) {
+                if (points.length === 0) return "";
+                if (points.length === 1) return `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+                let d = `M ${points[0].x.toFixed(1)},${points[0].y.toFixed(1)}`;
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p0 = points[i === 0 ? 0 : i - 1];
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const p3 = points[i + 2] ? points[i + 2] : p2;
+
+                    const cp1x = p1.x + (p2.x - p0.x) / 6;
+                    const cp1y = p1.y + (p2.y - p0.y) / 6;
+                    const cp2x = p2.x - (p3.x - p1.x) / 6;
+                    const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                    d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
                 }
-                if (m.cond > 0) {
-                    const hCond = (m.cond / maxEscalaY) * plotH;
-                    const yCond = padT + plotH - hCond;
-                    barsSvg += `<rect x="${(centerX - barW - 0.5).toFixed(1)}" y="${yCond.toFixed(1)}" width="${barW}" height="${hCond.toFixed(1)}" rx="2" fill="#f59e0b" />
-                                <text x="${(centerX - barW / 2 - 0.5).toFixed(1)}" y="${(yCond - 3).toFixed(1)}" fill="#fde047" font-size="7.5" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${m.cond}</text>`;
+                return d;
+            }
+
+            const pathAtos = gerarCurvaSuave(ptsAtos);
+            const areaAtos = `${pathAtos} L ${ptsAtos[n - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L ${ptsAtos[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+            const pathCond = gerarCurvaSuave(ptsCond);
+            const areaCond = `${pathCond} L ${ptsCond[n - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L ${ptsCond[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+            let pontosSvg = '';
+            let labelsX = '';
+
+            ptsAtos.forEach((pA, idx) => {
+                const pC = ptsCond[idx];
+
+                const diffY = Math.abs(pA.y - pC.y);
+                const atosAcima = pA.val >= pC.val;
+
+                const offsetAtos = atosAcima ? -7 : (diffY < 14 ? 13 : -7);
+                const offsetCond = !atosAcima ? -7 : (diffY < 14 ? 13 : -7);
+
+                pontosSvg += `
+                    <circle cx="${pC.x.toFixed(1)}" cy="${pC.y.toFixed(1)}" r="3.4" fill="#f59e0b" stroke="#050916" stroke-width="1.2" />
+                    <text x="${pC.x.toFixed(1)}" y="${(pC.y + offsetCond).toFixed(1)}" fill="#fef3c7" font-size="8" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${pC.val}</text>
+                `;
+
+                pontosSvg += `
+                    <circle cx="${pA.x.toFixed(1)}" cy="${pA.y.toFixed(1)}" r="3.6" fill="#a855f7" stroke="#f3e8ff" stroke-width="1.2" />
+                    <text x="${pA.x.toFixed(1)}" y="${(pA.y + offsetAtos).toFixed(1)}" fill="#ffffff" font-size="8.2" font-family="Consolas, monospace" font-weight="900" text-anchor="middle">${pA.val}</text>
+                `;
+
+                if (pA.quase > 0) {
+                    const yQ = padT + plotH - (((pA.quase) / maxEscalaY) * (plotH - 6));
+                    pontosSvg += `<circle cx="${pA.x.toFixed(1)}" cy="${yQ.toFixed(1)}" r="3" fill="#f43f5e" stroke="#ffffff" stroke-width="1" />`;
+                }
+                if (pA.cAf > 0) {
+                    const yCAf = padT + plotH - (((pA.cAf) / maxEscalaY) * (plotH - 6));
+                    pontosSvg += `<circle cx="${pA.x.toFixed(1)}" cy="${yCAf.toFixed(1)}" r="3" fill="#06b6d4" stroke="#ffffff" stroke-width="1" />`;
+                }
+                if (pA.sAf > 0) {
+                    const ySAf = padT + plotH - (((pA.sAf) / maxEscalaY) * (plotH - 6));
+                    pontosSvg += `<circle cx="${pA.x.toFixed(1)}" cy="${ySAf.toFixed(1)}" r="3" fill="#10b981" stroke="#ffffff" stroke-width="1" />`;
                 }
 
-                if (m.quase > 0) {
-                    const hQuase = (m.quase / maxEscalaY) * plotH;
-                    const yQuase = padT + plotH - hQuase;
-                    barsSvg += `<circle cx="${centerX.toFixed(1)}" cy="${(yQuase - 4).toFixed(1)}" r="2.5" fill="#f43f5e" />`;
-                }
-
-                labelsX += `<text x="${centerX.toFixed(1)}" y="${H - 5}" fill="#cbd5e1" font-size="8" font-family="'Segoe UI', sans-serif" font-weight="bold" text-anchor="middle">${m.mes}</text>`;
+                labelsX += `
+                    <text x="${pA.x.toFixed(1)}" y="${(H - 5).toFixed(1)}" fill="#cbd5e1" font-size="8.2" font-family="'Segoe UI', sans-serif" font-weight="700" text-anchor="middle">${pA.mes}</text>
+                `;
             });
 
             container.innerHTML = `
-                <svg viewBox="0 0 ${W} ${H}" class="w-full h-full" style="shape-rendering: geometricPrecision;" preserveAspectRatio="none">
-                    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.2" />
-                    ${barsSvg}
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-full overflow-visible" style="shape-rendering: geometricPrecision;" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="gradAreaSesmtAtos" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.18" />
+                            <stop offset="65%" stop-color="#6b21a8" stop-opacity="0.04" />
+                            <stop offset="100%" stop-color="#020617" stop-opacity="0.0" />
+                        </linearGradient>
+                        <linearGradient id="gradAreaSesmtCond" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.14" />
+                            <stop offset="65%" stop-color="#b45309" stop-opacity="0.03" />
+                            <stop offset="100%" stop-color="#020617" stop-opacity="0.0" />
+                        </linearGradient>
+                        <filter id="neonGlowSesmt" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2.0" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#1e293b" stroke-width="1.2" />
+
+                    <path d="${areaAtos}" fill="url(#gradAreaSesmtAtos)" />
+                    <path d="${areaCond}" fill="url(#gradAreaSesmtCond)" />
+
+                    <path d="${pathAtos}" fill="none" stroke="#a855f7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlowSesmt)" />
+                    <path d="${pathCond}" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlowSesmt)" />
+
+                    ${pontosSvg}
                     ${labelsX}
                 </svg>
             `;
@@ -2081,7 +1783,9 @@
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
 
-            const maxQtd = 56;
+            let maxQtd = 1;
+            planos.forEach(p => { if ((p.qtd || 0) > maxQtd) maxQtd = p.qtd; });
+
             const n = planos.length;
             const gap = plotW / n;
             const barW = 16;
@@ -2560,16 +2264,15 @@
             if (!track) return;
 
             const dados = (familias && familias.length > 0) ? familias : [
-                { familia: "REFRIGERADOR", estoqueUn: 7723, densidadeUnM2: 4.85 },
-                { familia: "LAVADORA", estoqueUn: 2091, densidadeUnM2: 5.23 },
-                { familia: "FOGÃO", estoqueUn: 893, densidadeUnM2: 2.68 },
-                { familia: "FORNO", estoqueUn: 655, densidadeUnM2: 5.83 },
-                { familia: "FREEZER", estoqueUn: 97, densidadeUnM2: 1.88 },
-                { familia: "FRIGOBAR", estoqueUn: 360, densidadeUnM2: 10.56 },
-                { familia: "SECADORA", estoqueUn: 80, densidadeUnM2: 2.07 },
-                { familia: "CERVEJEIRA", estoqueUn: 75, densidadeUnM2: 3.83 },
-                { familia: "COOKTOP", estoqueUn: 205, densidadeUnM2: 4.50 },
-                { familia: "M.ONDAS", estoqueUn: 200, densidadeUnM2: 3.20 }
+                { familia: "REFRIGERADOR", estoqueUn: 1998, densidadeUnM2: 3.95 },
+                { familia: "FOGÃO", estoqueUn: 731, densidadeUnM2: 2.13 },
+                { familia: "LAVADORA", estoqueUn: 1144, densidadeUnM2: 4.80 },
+                { familia: "FORNO", estoqueUn: 187, densidadeUnM2: 2.43 },
+                { familia: "FREEZER", estoqueUn: 56, densidadeUnM2: 2.93 },
+                { familia: "FRIGOBAR", estoqueUn: 158, densidadeUnM2: 8.85 },
+                { familia: "SECADORA", estoqueUn: 194, densidadeUnM2: 5.02 },
+                { familia: "CERVEJEIRA", estoqueUn: 42, densidadeUnM2: 2.14 },
+                { familia: "Mini Bin", estoqueUn: 1362, densidadeUnM2: 5.82 }
             ];
 
             let itensHtml = '';
@@ -2680,16 +2383,16 @@
             if (!container) return;
 
             const dados = (familias && familias.length > 0) ? familias : [
-                { familia: "REFRIGERADOR", locacoesOcupados: 81, areaOcupadaM2: 1595.24, percentualAreaArmazem: "44,6%" },
-                { familia: "LAVADORA", locacoesOcupados: 25, areaOcupadaM2: 451.77, percentualAreaArmazem: "12,6%" },
-                { familia: "FOGÃO", locacoesOcupados: 24, areaOcupadaM2: 423.65, percentualAreaArmazem: "11,9%" },
-                { familia: "FORNO", locacoesOcupados: 6, areaOcupadaM2: 112.37, percentualAreaArmazem: "3,1%" },
-                { familia: "FREEZER", locacoesOcupados: 2, areaOcupadaM2: 51.50, percentualAreaArmazem: "1,4%" },
-                { familia: "FRIGOBAR", locacoesOcupados: 2, areaOcupadaM2: 34.10, percentualAreaArmazem: "1,0%" },
-                { familia: "SECADORA", locacoesOcupados: 2, areaOcupadaM2: 38.64, percentualAreaArmazem: "1,1%" },
-                { familia: "CERVEJEIRA", locacoesOcupados: 1, areaOcupadaM2: 19.60, percentualAreaArmazem: "0,5%" },
-                { familia: "Mini Bin", locacoesOcupados: 15, areaOcupadaM2: 237.32, percentualAreaArmazem: "6,6%" },
-                { familia: "Disponível (Vazio)", locacoesOcupados: 33, areaOcupadaM2: 610.31, percentualAreaArmazem: "17,1%" }
+                { familia: "REFRIGERADOR", locacoesOcupados: 24, areaOcupadaM2: 505.78, percentualAreaArmazem: "23,6%" },
+                { familia: "FOGÃO", locacoesOcupados: 19, areaOcupadaM2: 343.08, percentualAreaArmazem: "16,0%" },
+                { familia: "LAVADORA", locacoesOcupados: 13, areaOcupadaM2: 238.44, percentualAreaArmazem: "11,1%" },
+                { familia: "FORNO", locacoesOcupados: 4, areaOcupadaM2: 77.10, percentualAreaArmazem: "3,6%" },
+                { familia: "FREEZER", locacoesOcupados: 1, areaOcupadaM2: 19.12, percentualAreaArmazem: "0,9%" },
+                { familia: "FRIGOBAR", locacoesOcupados: 1, areaOcupadaM2: 17.85, percentualAreaArmazem: "0,8%" },
+                { familia: "SECADORA", locacoesOcupados: 2, areaOcupadaM2: 38.64, percentualAreaArmazem: "1,8%" },
+                { familia: "CERVEJEIRA", locacoesOcupados: 1, areaOcupadaM2: 19.60, percentualAreaArmazem: "0,9%" },
+                { familia: "Mini Bin", locacoesOcupados: 12, areaOcupadaM2: 234.07, percentualAreaArmazem: "10,9%" },
+                { familia: "Disponível (Vazio)", locacoesOcupados: 33, areaOcupadaM2: 649.42, percentualAreaArmazem: "30,3%" }
             ];
 
             let maxArea = 1;
@@ -2753,6 +2456,10 @@
                     document.getElementById('kpiPcoCapNominal').innerText = formatarMilhar(k.capacidadeNominalUn);
                     document.getElementById('kpiPcoSaldoEstoque').innerText = formatarMilhar(k.saldoEstocadoUn);
                     document.getElementById('kpiPcoMiniBin').innerText = formatarMilhar(k.locacaoMiniBin);
+
+                    if (k.subtotaisTexto && document.getElementById('pcoSubtotaisInfo')) {
+                        document.getElementById('pcoSubtotaisInfo').innerText = k.subtotaisTexto;
+                    }
                 }
 
                 renderizarGraficoRuas(data.ruas);
@@ -2803,7 +2510,6 @@
                 renderizarExpedicao();
                 atualizarTickerResumo();
                 atualizarTickerDiarioTV03();
-                renderizarBlackFriday();
             }
         };
 
@@ -2956,7 +2662,6 @@
 
                 renderizarPerfisGenerico('tv03PerfisContainer', data.perfis, '#10b981');
                 renderizarGraficoEvolucao();
-                renderizarBlackFriday();
             }
         };
 
@@ -3202,12 +2907,6 @@
             renderizarPaginaNextDay();
             renderizarQualidadeOperacional();
             renderizarSesmt();
-            renderizarBlackFriday();
-
-            atualizarCronometroBlackFriday();
-            setInterval(() => {
-                atualizarCronometroBlackFriday();
-            }, 1000);
 
             // Rotação da TV 03 (Next Day - 5s)
             if (!nextDayIntervalId) {
@@ -3217,7 +2916,7 @@
                 }, 5000);
             }
 
-            // Rotação Automática da TV 04 (3 TELAS - 15 SEGUNDOS CADA)
+            // Rotação Automática da TV 04 (2 TELAS: QUALIDADE E SESMT - 15 SEGUNDOS CADA)
             setInterval(() => {
                 alternarSlideTV04();
             }, 15000);
